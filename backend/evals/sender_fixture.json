@@ -1,0 +1,18 @@
+{
+  "name": "Lokesh Gaddam",
+  "first_name": "Lokesh",
+  "skills": [
+    "n8n automation",
+    "Groq API",
+    "LangGraph",
+    "FastAPI"
+  ],
+  "proof_points": [
+    "Built ReconciliationOS: AI-powered bank reconciliation SaaS (n8n + Notion + Groq)",
+    "Built PipelineAI: a multi-agent system (LangGraph + Groq + FastAPI) that drafts personalized outreach"
+  ],
+  "links": {
+    "portfolio": "https://example.com/portfolio"
+  },
+  "offer": "A small working agent built around the founder's product, as a short tryout"
+}

@@ -1,0 +1,3 @@
+/* Global resets are handled in App.css */
+body { margin: 0; }
+#root { min-height: 100vh; }

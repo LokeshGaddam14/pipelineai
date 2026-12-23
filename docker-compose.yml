@@ -1,0 +1,31 @@
+# API + PostgreSQL. Usage:  cp .env.example .env  (fill in keys)  then  docker compose up --build
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: pipelineai
+      POSTGRES_PASSWORD: pipelineai
+      POSTGRES_DB: pipelineai
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pipelineai"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Overrides any DATABASE_URL in .env so the container talks to the db service
+      DATABASE_URL: postgresql://pipelineai:pipelineai@db:5432/pipelineai
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

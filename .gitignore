@@ -1,0 +1,11 @@
+venv/
+.venv/
+.env
+__pycache__/
+*.pyc
+.chroma/
+node_modules/
+dist/
+.DS_Store
+*.db
+pipeline_results.json

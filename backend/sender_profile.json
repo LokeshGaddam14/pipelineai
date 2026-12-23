@@ -1,0 +1,37 @@
+{
+  "_readme": "EDIT THIS FILE. The email writer may only use facts from here. Paste your Loom URLs under demos; empty ones are left out.",
+  "name": "Lokesh Gaddam",
+  "first_name": "Lokesh",
+  "goal": "Land a Gen AI / agentic AI engineer role or internship at an early-stage startup",
+  "education": "BTech ECE with Data Science specialization, KL University, Vijayawada",
+  "skills": [
+    "n8n automation",
+    "Groq API",
+    "LangGraph",
+    "FastAPI",
+    "Apify scraping",
+    "voice agents (VAPI, Bolna.ai)",
+    "data analytics"
+  ],
+  "proof_points": [
+    "Built PipelineAI: a multi-agent system (LangGraph + Groq + FastAPI) that finds startup founders, reads their sites, and drafts personalized outreach",
+    "Built ReconciliationOS: AI-powered bank reconciliation SaaS (n8n + Notion + Groq)"
+  ],
+  "links": {
+    "portfolio": "https://lokeshgaddam14.github.io/Portofolio",
+    "github": "https://github.com/LokeshGaddam14"
+  },
+  "offer": "A small working agent or automation built around the founder's own product, as a short paid or unpaid tryout",
+  "signature": "Lokesh\nhttps://lokeshgaddam14.github.io/Portofolio",
+  "opt_out_line": "P.S. If this isn't relevant, tell me and I won't email again.",
+  "demos": [
+    {
+      "title": "PipelineAI demo",
+      "url": ""
+    },
+    {
+      "title": "BuildPilot demo",
+      "url": ""
+    }
+  ]
+}

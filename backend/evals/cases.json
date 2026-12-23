@@ -1,0 +1,487 @@
+{
+  "version": 1,
+  "note": "Synthetic companies. They measure regressions in writing behavior, not real-world reply rates.",
+  "cases": [
+    {
+      "id": "fintech-reconciliation",
+      "kind": "rich",
+      "lead": {
+        "name": "Aanya Rao",
+        "company": "LedgerLeaf",
+        "title": "Founder",
+        "website": "ledgerleaf.example"
+      },
+      "facts": {
+        "what_they_do": "matches supplier invoices to bank transactions for small finance teams",
+        "target_customer": "finance teams at small businesses",
+        "stage_signals": [
+          "beta",
+          "waitlist"
+        ],
+        "tech_signals": [],
+        "hiring_signal": "",
+        "specific_details": [
+          {
+            "fact": "Offers automatic matching of invoices to bank lines",
+            "evidence": "we match invoices to bank lines automatically"
+          },
+          {
+            "fact": "Has a waitlist for the beta",
+            "evidence": "join the beta waitlist"
+          }
+        ]
+      },
+      "read": {
+        "founder_read": "Early founder focused on getting first customers live.",
+        "likely_pains": [
+          "Manual matching eats finance team time"
+        ],
+        "agentic_opportunity": "an agent that flags unmatched bank lines for review",
+        "best_angle": "time saved on month-end close",
+        "tone": "direct and specific",
+        "confidence": "medium",
+        "avoid": [
+          "generic flattery"
+        ]
+      }
+    },
+    {
+      "id": "devtools-ci",
+      "kind": "rich",
+      "lead": {
+        "name": "Marcus Webb",
+        "company": "BuildBeacon",
+        "title": "CEO",
+        "website": "buildbeacon.example"
+      },
+      "facts": {
+        "what_they_do": "monitors flaky tests in CI pipelines and reports which ones to fix first",
+        "target_customer": "engineering teams running large test suites",
+        "stage_signals": [
+          "launching"
+        ],
+        "tech_signals": [],
+        "hiring_signal": "",
+        "specific_details": [
+          {
+            "fact": "Ranks flaky tests by how often they block merges",
+            "evidence": "ranked by blocked merges"
+          },
+          {
+            "fact": "Integrates with GitHub Actions",
+            "evidence": "GitHub Actions integration"
+          }
+        ]
+      },
+      "read": {
+        "founder_read": "Early founder focused on getting first customers live.",
+        "likely_pains": [
+          "Engineers distrust CI because of flaky failures"
+        ],
+        "agentic_opportunity": "an agent that opens a fix ticket for the worst flaky test each week",
+        "best_angle": "trust in CI",
+        "tone": "direct and specific",
+        "confidence": "medium",
+        "avoid": [
+          "generic flattery"
+        ]
+      }
+    },
+    {
+      "id": "health-scheduling",
+      "kind": "rich",
+      "lead": {
+        "name": "Priya Nair",
+        "company": "ClinicQ",
+        "title": "Co-founder",
+        "website": "clinicq.example"
+      },
+      "facts": {
+        "what_they_do": "lets small clinics fill cancelled appointment slots from a waitlist by text message",
+        "target_customer": "independent clinics",
+        "stage_signals": [
+          "beta"
+        ],
+        "tech_signals": [],
+        "hiring_signal": "",
+        "specific_details": [
+          {
+            "fact": "Sends waitlist offers by SMS when a slot opens",
+            "evidence": "text the next patient on the waitlist"
+          },
+          {
+            "fact": "Targets clinics with fewer than ten staff",
+            "evidence": "for clinics under ten staff"
+          }
+        ]
+      },
+      "read": {
+        "founder_read": "Early founder focused on getting first customers live.",
+        "likely_pains": [
+          "Empty slots cost clinics revenue every week"
+        ],
+        "agentic_opportunity": "a voice agent that calls waitlisted patients when a slot opens",
+        "best_angle": "recovered appointments",
+        "tone": "direct and specific",
+        "confidence": "medium",
+        "avoid": [
+          "generic flattery"
+        ]
+      }
+    },
+    {
+      "id": "logistics-tracking",
+      "kind": "rich",
+      "lead": {
+        "name": "Tomas Silva",
+        "company": "FreightFox",
+        "title": "Founder",
+        "website": "freightfox.example"
+      },
+      "facts": {
+        "what_they_do": "gives small freight brokers one dashboard for shipment status across carriers",
+        "target_customer": "freight brokers",
+        "stage_signals": [],
+        "tech_signals": [],
+        "hiring_signal": "",
+        "specific_details": [
+          {
+            "fact": "Pulls tracking updates from several carriers into one view",
+            "evidence": "one view across carriers"
+          },
+          {
+            "fact": "Sends delay alerts to customers",
+            "evidence": "automatic delay alerts"
+          }
+        ]
+      },
+      "read": {
+        "founder_read": "Early founder focused on getting first customers live.",
+        "likely_pains": [
+          "Brokers chase carriers by phone for updates"
+        ],
+        "agentic_opportunity": "an agent that reads carrier emails and updates shipment status",
+        "best_angle": "fewer status calls",
+        "tone": "direct and specific",
+        "confidence": "medium",
+        "avoid": [
+          "generic flattery"
+        ]
+      }
+    },
+    {
+      "id": "edtech-feedback",
+      "kind": "rich",
+      "lead": {
+        "name": "Neha Kapoor",
+        "company": "MarkMate",
+        "title": "Founder",
+        "website": "markmate.example"
+      },
+      "facts": {
+        "what_they_do": "gives teachers draft feedback on student essays that they can edit before sending",
+        "target_customer": "secondary school teachers",
+        "stage_signals": [
+          "pilot"
+        ],
+        "tech_signals": [],
+        "hiring_signal": "",
+        "specific_details": [
+          {
+            "fact": "Teachers review every comment before students see it",
+            "evidence": "teacher approves every comment"
+          },
+          {
+            "fact": "Supports rubric based grading",
+            "evidence": "rubric based"
+          }
+        ]
+      },
+      "read": {
+        "founder_read": "Early founder focused on getting first customers live.",
+        "likely_pains": [
+          "Teachers spend evenings on marking"
+        ],
+        "agentic_opportunity": "an agent that pre-sorts essays by how far they are from the rubric",
+        "best_angle": "evenings back",
+        "tone": "direct and specific",
+        "confidence": "medium",
+        "avoid": [
+          "generic flattery"
+        ]
+      }
+    },
+    {
+      "id": "climate-reporting",
+      "kind": "rich",
+      "lead": {
+        "name": "Lars Eriksen",
+        "company": "CarbonCue",
+        "title": "CEO",
+        "website": "carboncue.example"
+      },
+      "facts": {
+        "what_they_do": "helps small manufacturers calculate their carbon footprint from utility bills",
+        "target_customer": "small manufacturers",
+        "stage_signals": [
+          "early access"
+        ],
+        "tech_signals": [],
+        "hiring_signal": "",
+        "specific_details": [
+          {
+            "fact": "Reads utility bills to estimate emissions",
+            "evidence": "upload your utility bills"
+          },
+          {
+            "fact": "Produces a report for supplier questionnaires",
+            "evidence": "supplier questionnaire report"
+          }
+        ]
+      },
+      "read": {
+        "founder_read": "Early founder focused on getting first customers live.",
+        "likely_pains": [
+          "Suppliers are asking for emissions data customers cannot produce"
+        ],
+        "agentic_opportunity": "an agent that extracts bill data and fills supplier questionnaires",
+        "best_angle": "answering questionnaires fast",
+        "tone": "direct and specific",
+        "confidence": "medium",
+        "avoid": [
+          "generic flattery"
+        ]
+      }
+    },
+    {
+      "id": "hr-onboarding",
+      "kind": "rich",
+      "lead": {
+        "name": "Divya Menon",
+        "company": "HireHop",
+        "title": "Co-founder",
+        "website": "hirehop.example"
+      },
+      "facts": {
+        "what_they_do": "automates the paperwork new hires must complete before day one",
+        "target_customer": "HR teams at growing startups",
+        "stage_signals": [],
+        "tech_signals": [],
+        "hiring_signal": "",
+        "specific_details": [
+          {
+            "fact": "Collects documents and signatures before the start date",
+            "evidence": "before day one"
+          },
+          {
+            "fact": "Reminds new hires who are missing documents",
+            "evidence": "gentle reminders"
+          }
+        ]
+      },
+      "read": {
+        "founder_read": "Early founder focused on getting first customers live.",
+        "likely_pains": [
+          "HR chases documents over email"
+        ],
+        "agentic_opportunity": "an agent that chases missing documents and updates a checklist",
+        "best_angle": "less chasing",
+        "tone": "direct and specific",
+        "confidence": "medium",
+        "avoid": [
+          "generic flattery"
+        ]
+      }
+    },
+    {
+      "id": "legal-intake",
+      "kind": "rich",
+      "lead": {
+        "name": "Owen Clarke",
+        "company": "BriefBox",
+        "title": "Founder",
+        "website": "briefbox.example"
+      },
+      "facts": {
+        "what_they_do": "sorts incoming client emails for small law firms into matters and urgent items",
+        "target_customer": "small law firms",
+        "stage_signals": [
+          "design partners"
+        ],
+        "tech_signals": [],
+        "hiring_signal": "",
+        "specific_details": [
+          {
+            "fact": "Tags emails by matter automatically",
+            "evidence": "tags by matter"
+          },
+          {
+            "fact": "Highlights deadlines found in emails",
+            "evidence": "deadline highlights"
+          }
+        ]
+      },
+      "read": {
+        "founder_read": "Early founder focused on getting first customers live.",
+        "likely_pains": [
+          "Missed deadlines are the biggest risk"
+        ],
+        "agentic_opportunity": "an agent that extracts deadlines from email and adds them to a shared calendar",
+        "best_angle": "never missing a deadline",
+        "tone": "direct and specific",
+        "confidence": "medium",
+        "avoid": [
+          "generic flattery"
+        ]
+      }
+    },
+    {
+      "id": "thin-stealth",
+      "kind": "thin",
+      "lead": {
+        "name": "Ravi Shah",
+        "company": "Quillstack",
+        "title": "Founder",
+        "website": "quillstack.example"
+      },
+      "facts": {
+        "what_they_do": "is building tools for writers",
+        "target_customer": "",
+        "stage_signals": [
+          "stealth"
+        ],
+        "tech_signals": [],
+        "hiring_signal": "",
+        "specific_details": []
+      },
+      "read": {
+        "founder_read": "Early founder focused on getting first customers live.",
+        "likely_pains": [],
+        "agentic_opportunity": "a small agent that tidies research notes",
+        "best_angle": "unknown",
+        "tone": "direct and specific",
+        "confidence": "medium",
+        "avoid": [
+          "generic flattery"
+        ]
+      }
+    },
+    {
+      "id": "thin-landing",
+      "kind": "thin",
+      "lead": {
+        "name": "Elena Petrova",
+        "company": "Nimbus Ledger",
+        "title": "CEO",
+        "website": "nimbusledger.example"
+      },
+      "facts": {
+        "what_they_do": "offers bookkeeping software",
+        "target_customer": "",
+        "stage_signals": [
+          "coming soon"
+        ],
+        "tech_signals": [],
+        "hiring_signal": "",
+        "specific_details": [
+          {
+            "fact": "Landing page says coming soon",
+            "evidence": "coming soon"
+          }
+        ]
+      },
+      "read": {
+        "founder_read": "Early founder focused on getting first customers live.",
+        "likely_pains": [
+          "Unclear"
+        ],
+        "agentic_opportunity": "an agent that categorizes transactions",
+        "best_angle": "unclear",
+        "tone": "direct and specific",
+        "confidence": "medium",
+        "avoid": [
+          "generic flattery"
+        ]
+      }
+    },
+    {
+      "id": "thin-waitlist",
+      "kind": "thin",
+      "lead": {
+        "name": "Kofi Mensah",
+        "company": "PocketPilot",
+        "title": "Founder",
+        "website": "pocketpilot.example"
+      },
+      "facts": {
+        "what_they_do": "is an app for managing personal errands",
+        "target_customer": "",
+        "stage_signals": [
+          "waitlist"
+        ],
+        "tech_signals": [],
+        "hiring_signal": "",
+        "specific_details": [
+          {
+            "fact": "Has a waitlist",
+            "evidence": "join the waitlist"
+          }
+        ]
+      },
+      "read": {
+        "founder_read": "Early founder focused on getting first customers live.",
+        "likely_pains": [],
+        "agentic_opportunity": "an agent that batches errands into one route",
+        "best_angle": "unclear",
+        "tone": "direct and specific",
+        "confidence": "medium",
+        "avoid": [
+          "generic flattery"
+        ]
+      }
+    },
+    {
+      "id": "numbers-in-facts",
+      "kind": "rich",
+      "lead": {
+        "name": "Sara Lindqvist",
+        "company": "SeedSight",
+        "title": "Founder",
+        "website": "seedsight.example"
+      },
+      "facts": {
+        "what_they_do": "helps pre-seed founders track investor conversations in one place",
+        "target_customer": "pre-seed founders",
+        "stage_signals": [
+          "pre-seed",
+          "beta"
+        ],
+        "tech_signals": [],
+        "hiring_signal": "",
+        "specific_details": [
+          {
+            "fact": "Announced a pre-seed round of $1.2M",
+            "evidence": "pre-seed $1.2M"
+          },
+          {
+            "fact": "Used by 40 founders in private beta",
+            "evidence": "40 founders in beta"
+          }
+        ]
+      },
+      "read": {
+        "founder_read": "Early founder focused on getting first customers live.",
+        "likely_pains": [
+          "Founders lose track of investor follow-ups"
+        ],
+        "agentic_opportunity": "an agent that drafts investor follow-ups from meeting notes",
+        "best_angle": "faster follow-ups",
+        "tone": "direct and specific",
+        "confidence": "medium",
+        "avoid": [
+          "generic flattery"
+        ]
+      }
+    }
+  ]
+}
