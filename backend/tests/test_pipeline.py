@@ -206,7 +206,7 @@ def test_run_validation_and_job_lifecycle(client):
 def test_analytics(client):
     _seed("sent"); _seed("replied", "r@x.com"); _seed("drafted", "d@x.com")
     s = client.get("/analytics/summary", headers=H).json()
-    assert s["total_leads"] == 3 and s["sent"] == 1 and s["replied"] == 1 and s["reply_rate"] == 100.0
+    assert s["total_leads"] == 3 and s["sent"] == 1 and s["replied"] == 1 and s["reply_rate"] == 50.0
 
 
 # ---------------- v2.1: redraft, follow-up, verify, opt-out ----------------
@@ -273,6 +273,7 @@ def test_followup_flow(client, monkeypatch):
     monkeypatch.setattr(main.config, "SEND_DRY_RUN", False)
     monkeypatch.setattr(main.mailer, "smtp_configured", lambda: True)
     calls = []
+    monkeypatch.setattr(main.inbox, "sync_replies", lambda: {"replied": []})
     monkeypatch.setattr(main.mailer, "send_email", lambda to, subj, body, **kw: calls.append((to, subj, kw)) or "<id2>")
     assert client.post(f"/leads/{lid}/followup/send", headers=H).json()["sent"] is True
     to, subj, kw = calls[0]

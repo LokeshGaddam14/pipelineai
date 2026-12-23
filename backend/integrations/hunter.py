@@ -73,6 +73,19 @@ def domain_search(domain: str) -> dict:
         return {}
 
 
+def company_domain(company: str) -> str:
+    """Website domain for a company name. A best guess by Hunter: check it before approving. Costs one search."""
+    if not _configured() or not company:
+        return ""
+    try:
+        r = httpx.get("https://api.hunter.io/v2/domain-search", params={"company": company, "limit": 1},
+                      headers={"X-API-KEY": HUNTER_API_KEY}, timeout=15)
+        return ((r.json() or {}).get("data") or {}).get("domain") or ""
+    except Exception as e:
+        print(f"  Hunter company lookup error: {type(e).__name__}")
+        return ""
+
+
 def verify_email(email: str) -> str:
     """Returns Hunter's verdict: valid | invalid | accept_all | webmail | disposable | unknown, or '' if not checked."""
     if not _configured() or not email:

@@ -9,6 +9,7 @@ try:
     from backend.agents.discovery_agent import discover_leads
     from backend.core.config import DEFAULT_ICP, HUBSPOT_API_KEY, load_sender_profile
     from backend.core import metrics
+    from backend.core.scoring import rank_leads
     from backend.core.database import save_lead
     from backend.integrations import hunter
 except ModuleNotFoundError:
@@ -16,6 +17,7 @@ except ModuleNotFoundError:
     from agents.discovery_agent import discover_leads
     from core.config import DEFAULT_ICP, HUBSPOT_API_KEY, load_sender_profile
     from core import metrics
+    from core.scoring import rank_leads
     from core.database import save_lead
     from integrations import hunter
 
@@ -101,7 +103,8 @@ def run_pipeline(icp: dict = None, max_leads: int = 5, on_progress=None) -> list
     sender = load_sender_profile()
     print(f"\nPIPELINEAI RUN | source={icp.get('source')} | max_leads={max_leads}")
 
-    leads = discover_leads(icp)[:max_leads]
+    keywords = icp.get("keywords") or DEFAULT_ICP["keywords"]
+    leads = rank_leads(discover_leads(icp), keywords, max_leads, sender.get("skills", []))
     if on_progress:
         on_progress(total=len(leads))
     results = []
@@ -111,6 +114,9 @@ def run_pipeline(icp: dict = None, max_leads: int = 5, on_progress=None) -> list
         lead.setdefault("source", icp.get("source", ""))
         result = process_lead(lead, sender)
         metrics.LEADS.labels(result["status"]).inc()
+        if result.get("score_reasons"):
+            why = f"Score {result['score']}: {'; '.join(result['score_reasons'])}."
+            result["notes"] = f"{why} {result.get('notes', '')}".strip()
         saved_id = save_lead(result)
         if not saved_id:
             result["status"] = "error"

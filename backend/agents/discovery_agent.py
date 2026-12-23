@@ -6,10 +6,12 @@ try:
     from backend.agents import sources
     from backend.core.config import APIFY_API_KEY
     from backend.core.database import get_all_leads
+    from backend.integrations import hunter
 except ModuleNotFoundError:
     from agents import sources
     from core.config import APIFY_API_KEY
     from core.database import get_all_leads
+    from integrations import hunter
 
 _client = None
 
@@ -173,6 +175,20 @@ def apollo_leads(icp: dict) -> list[dict]:
     return leads
 
 
+def funding_leads(limit: int = 8) -> list[dict]:
+    """Funded companies not contacted yet, with a website looked up through Hunter (capped to save credits)."""
+    known = {(s.get("company") or "").strip().lower() for s in get_all_leads()}
+    fresh = [c for c in sources.funding_news_companies() if c["company"].lower() not in known][:limit]
+    leads = []
+    for c in fresh:
+        domain = hunter.company_domain(c["company"])
+        print(f"  funded: {c['company']} -> {domain or 'no website found'} | {c['news_url']}")
+        if domain:
+            leads.append({"company": c["company"], "website": f"https://{domain}", "name": "", "title": "",
+                          "email": "", "linkedin": "", "source": "funding_news"})
+    return leads
+
+
 def discover_leads(icp: dict, exclude_existing: bool = True) -> list[dict]:
     """
     Get candidate leads from the chosen source, then drop anything we already have.
@@ -185,6 +201,8 @@ def discover_leads(icp: dict, exclude_existing: bool = True) -> list[dict]:
         raw = sources.csv_leads(icp.get("csv_text", ""))
     elif source == "hn_hiring":
         raw = sources.hn_hiring_leads(icp.get("keywords") or ["AI"])
+    elif source == "funding_news":
+        raw = funding_leads()
     else:
         raw = apollo_leads(icp)
 

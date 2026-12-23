@@ -76,6 +76,7 @@ export default function RunPipeline({ onJobStarted }: Props) {
             <label className="v-label">Where do the companies come from?</label>
             <select value={source} onChange={e => setSource(e.target.value)} className="v-select">
               <option value="csv">My own list (paste CSV). Most reliable.</option>
+              <option value="funding_news">Recently funded pre-seed startups (needs Hunter)</option>
               <option value="hn_hiring">Hacker News "Who is hiring" (free)</option>
               <option value="apollo">Apollo via Apify (founders, 1-20 people)</option>
             </select>

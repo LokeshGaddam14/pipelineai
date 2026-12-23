@@ -11,12 +11,12 @@ try:
     from backend.core import config, database as db, metrics
     from backend.agents import crew
     from backend.core.pipeline import run_pipeline
-    from backend.integrations import hunter, mailer
+    from backend.integrations import hunter, mailer, inbox
 except ModuleNotFoundError:
     from core import config, database as db, metrics
     from agents import crew
     from core.pipeline import run_pipeline
-    from integrations import hunter, mailer
+    from integrations import hunter, mailer, inbox
 
 app = FastAPI(title="PipelineAI", version="3.0.0")
 db.init_db()
@@ -39,7 +39,7 @@ def require_key(x_api_key: str = Header(default="")):
 
 class RunRequest(BaseModel):
     industry: str = "Pre-seed founders"
-    source: str = "apollo"            # apollo | hn_hiring | csv
+    source: str = "apollo"            # apollo | hn_hiring | csv | funding_news
     keywords: list[str] = ["AI", "agents", "automation"]
     max_leads: int = 5
     csv_text: str = ""
@@ -96,8 +96,8 @@ def settings_status():
 
 @app.post("/pipeline/run", dependencies=[Depends(require_key)])
 def start_pipeline(request: RunRequest, background_tasks: BackgroundTasks):
-    if request.source not in ("apollo", "hn_hiring", "csv"):
-        raise HTTPException(400, "source must be apollo, hn_hiring or csv")
+    if request.source not in ("apollo", "hn_hiring", "csv", "funding_news"):
+        raise HTTPException(400, "source must be apollo, hn_hiring, csv or funding_news")
     if request.source == "csv" and not request.csv_text.strip():
         raise HTTPException(400, "Paste your CSV first (header: name,title,company,email,website,linkedin)")
     if db.any_job_active():
@@ -222,6 +222,13 @@ def send_followup(lead_id: str):
         return {"sent": False, "dry_run": True, "message": "Dry run: nothing was sent."}
     if not mailer.smtp_configured():
         raise HTTPException(400, "SMTP_USER and SMTP_APP_PASSWORD are not set on the server")
+    if not config.SEND_DRY_RUN:
+        try:
+            inbox.sync_replies()
+        except Exception as e:
+            raise HTTPException(502, "Could not check for replies, so the follow-up was not sent.") from e
+        if db.get_lead(lead_id)["status"] == "replied":
+            raise HTTPException(400, "They already replied. Answer them yourself.")
     try:
         mailer.send_email(lead["email"], "Re: " + lead["email_subject"], lead["followup_body"],
                           in_reply_to=lead["message_id"], include_opt_out=False)
@@ -237,6 +244,16 @@ def prometheus_metrics():
     return Response(content=metrics.render(), media_type=metrics.CONTENT_TYPE)
 
 
+@app.post("/replies/sync", dependencies=[Depends(require_key)])
+def replies_sync():
+    if not mailer.smtp_configured():
+        raise HTTPException(400, "SMTP_USER and SMTP_APP_PASSWORD are not set on the server")
+    try:
+        return inbox.sync_replies()
+    except Exception as e:
+        raise HTTPException(502, f"Could not read the inbox: {type(e).__name__}") from e
+
+
 @app.get("/analytics/summary", dependencies=[Depends(require_key)])
 def analytics():
     leads = db.get_all_leads()
@@ -249,10 +266,21 @@ def analytics():
         "approved": by_status.get("approved", 0),
         "sent": by_status.get("sent", 0),
         "replied": by_status.get("replied", 0),
-        "reply_rate": round(by_status.get("replied", 0) / by_status["sent"] * 100, 1) if by_status.get("sent") else 0,
+        "reply_rate": round(by_status.get("replied", 0) / mailed * 100, 1) if (mailed := by_status.get("sent", 0) + by_status.get("replied", 0)) else 0,
+        "by_source": _by_source(leads),
         "companies_targeted": sorted({l["company"] for l in leads if l["company"]}),
         "llm_usage": _llm_usage(leads),
     }
+
+
+def _by_source(leads: list[dict]) -> dict:
+    out = {}
+    for l in leads:
+        if l["status"] in ("sent", "replied"):
+            row = out.setdefault(l.get("source") or "unknown", {"emailed": 0, "replied": 0})
+            row["emailed"] += 1
+            row["replied"] += l["status"] == "replied"
+    return out
 
 
 def _llm_usage(leads: list[dict]) -> dict:

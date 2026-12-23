@@ -44,7 +44,7 @@ SMTP_APP_PASSWORD = os.getenv("SMTP_APP_PASSWORD", "")
 SEND_DRY_RUN = os.getenv("SEND_DRY_RUN", "true").lower() != "false"
 DAILY_SEND_CAP = int(os.getenv("DAILY_SEND_CAP", "15"))
 # Ask Hunter if an address exists before the first send. Bounces hurt your Gmail reputation. Costs Hunter credits.
-VERIFY_BEFORE_SEND = os.getenv("VERIFY_BEFORE_SEND", "false").lower() == "true"
+VERIFY_BEFORE_SEND = os.getenv("VERIFY_BEFORE_SEND", "true").lower() == "true"
 MIN_FOLLOWUP_DAYS = int(os.getenv("MIN_FOLLOWUP_DAYS", "3"))
 
 # --- Who is sending (edit backend/sender_profile.json, not this file) ---

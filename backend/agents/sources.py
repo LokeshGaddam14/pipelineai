@@ -10,6 +10,7 @@ csv       : you paste a list (from YC directory, Product Hunt, X, your own resea
 import csv
 import io
 import re
+from xml.etree import ElementTree
 
 import httpx
 
@@ -85,6 +86,36 @@ def hn_hiring_leads(keywords: list[str], limit: int = 40) -> list[dict]:
     except Exception as e:
         print(f"HN source error: {type(e).__name__}: {e}")
         return []
+
+
+FUNDING_QUERIES = ('"raises" "pre-seed" startup India when:60d', '"raises" "pre-seed" AI startup when:30d')
+FUNDING_RE = re.compile(r"^(.+?)\s+(?:raises|raised|secures|bags|lands|closes)\b.*\bpre[- ]?seed\b", re.I)
+
+
+def parse_funding_headline(title: str) -> str:
+    """Company name from 'Acme raises $500K in pre-seed round - Publisher'. Returns '' if unsure."""
+    m = FUNDING_RE.match((title or "").rsplit(" - ", 1)[0].strip())
+    if not m:
+        return ""
+    name = re.split(r"\b(?:startup|platform|firm|company)\s+", m.group(1), flags=re.I)[-1].strip(" ,:'\"")
+    return name if 1 < len(name) <= 40 and len(name.split()) <= 4 else ""
+
+
+def funding_news_companies(limit: int = 20) -> list[dict]:
+    """Recently announced pre-seed rounds, from Google News RSS."""
+    found, seen = [], set()
+    for q in FUNDING_QUERIES:
+        try:
+            r = httpx.get("https://news.google.com/rss/search",
+                          params={"q": q, "hl": "en-IN", "gl": "IN", "ceid": "IN:en"}, timeout=20)
+            for item in ElementTree.fromstring(r.content).iter("item"):
+                name = parse_funding_headline(item.findtext("title", ""))
+                if name and name.lower() not in seen:
+                    seen.add(name.lower())
+                    found.append({"company": name, "news_url": item.findtext("link", "")})
+        except Exception as e:
+            print(f"Funding news error: {type(e).__name__}: {e}")
+    return found[:limit]
 
 
 CSV_COLUMNS = ("name", "title", "company", "email", "website", "linkedin")
