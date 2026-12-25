@@ -266,4 +266,7 @@ def write_followup(lead: dict, sender: dict) -> dict:
         f"FOUNDER READ:\n{json.dumps(read, ensure_ascii=False)}"
     )
     body = (llm.ask_json(system, user, label="followup").get("body") or "").strip()
-    return {"body": body, "problems": hard_checks({"subject": "", "body": body}, max_words=70)}
+    # Same grounding check as the first email: names and numbers must appear in what we know.
+    known = (facts, read, _sender_json(sender), first, lead.get("name") or "", lead.get("company") or "",
+             lead.get("email_subject") or "", lead.get("email_body") or "")
+    return {"body": body, "problems": hard_checks({"subject": "", "body": body}, max_words=70, sources=known)}

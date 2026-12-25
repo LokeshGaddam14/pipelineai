@@ -7,7 +7,7 @@ It is built to stay safe when the model is wrong: every claim in a draft is chec
 
 ## Why you can trust a draft (and why you still read it)
 
-- **Deterministic grounding check.** Every number and every proper name in the email must exist in the research facts, the founder read, your sender profile, or the lead record. "Cut costs 60%" or "we did this for Stripe" fails the draft even if a model approves it. See `backend/agents/grounding.py`.
+- **Deterministic grounding check.** Numbers and capitalized names in the email are checked against the research facts, the founder read, your sender profile and the lead record. It is a rules check and can miss claims (see known limits). "Cut costs 60%" or "we did this for Stripe" fails the draft even if a model approves it. See `backend/agents/grounding.py`.
 - **Rule checks:** length limit, banned phrases, one clear ask, no job-application tone.
 - **Model fact-check** as a second opinion. It fails closed: if the model returns nothing, a human must look.
 - **Human approval gate.** Only leads you approved can be sent. Sending is a dry run until you turn it off, capped per rolling 24 hours, optionally verified with Hunter first, and every first email carries an opt-out line.
@@ -74,7 +74,7 @@ python -m pytest backend/tests -q
 TEST_DATABASE_URL=postgresql://user:pass@localhost:5432/testdb python -m pytest backend/tests -q   # same suite on Postgres
 ```
 
-69 tests. The model, the website scraper and Hunter are faked, so they run offline with no keys. The suite covers the grounding checker, the whole crew through the real LLM wrapper, migrations from old schemas, auth on every endpoint, the send rules (approval, daily cap, dry run, failed sends not recorded), follow-ups, metrics, and the eval harness itself. CI runs it on SQLite and on a PostgreSQL service, runs the offline eval, and builds the dashboard. The tests only ever touch `TEST_DATABASE_URL`, never `DATABASE_URL`.
+84 tests. The model, the website scraper and Hunter are faked, so they run offline with no keys. The suite covers the grounding checker, the whole crew through the real LLM wrapper, migrations from old schemas, auth on every endpoint, the send rules (approval, daily cap, dry run, failed sends not recorded), follow-ups, metrics, and the eval harness itself. CI runs it on SQLite and on a PostgreSQL service, runs the offline eval, and builds the dashboard. The tests only ever touch `TEST_DATABASE_URL`, never `DATABASE_URL`.
 
 ## Benchmarks you can re-run
 

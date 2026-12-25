@@ -34,6 +34,18 @@ QUANTITY_PATTERNS = [
 ]
 
 
+# Ordinary words that start a sentence. Any other capitalized first word is treated as a possible name.
+OPENERS = set("""a an and any are as at both but by can congrats congratulations could curious did do does
+for from great happy has have hello hey hi how if in is it its just let lets many maybe most my no noticed
+not now of on one open or our quick read reading saw should since so some sorry teams thank thanks that
+the their then there these they this those to two want was we were what when where which while who why
+will with worth would yes you your best cheers regards looking building built love loved seeing also here
+happy mind interested short last following bumping checking totally understand feel no-worries""".split())
+# "saved you three hours", "cut 5 days": a result claim, not a proposed meeting length.
+SAVING_RE = re.compile(rf"\b(?:save[sd]?|saving|cuts?|cutting|reduc\w+)\b[^.!?]{{0,30}}?\b(?:\d+|{_NUM_WORDS})[\s-]+{TIME_UNIT}\b",
+                       re.IGNORECASE)
+
+
 def _corpus(*sources) -> str:
     parts = []
     for s in sources:
@@ -67,7 +79,7 @@ def find_ungrounded(body: str, *sources) -> list[str]:
             continue  # "15 minutes", "2 weeks": a proposed next step, not a claim
         problems.append(f"ungrounded number: '{raw.strip()}'")
 
-    for pattern in QUANTITY_PATTERNS:
+    for pattern in [*QUANTITY_PATTERNS, SAVING_RE]:
         for m in pattern.finditer(body):
             phrase = m.group(0).lower()
             if phrase not in corpus:
@@ -77,10 +89,8 @@ def find_ungrounded(body: str, *sources) -> list[str]:
     for sentence in _sentences(body):
         words = WORD_RE.findall(sentence)
         for i, w in enumerate(words):
-            if i == 0:  # sentence-initial capitalization proves nothing
-                continue
             clean = re.sub(r"['\u2019]s$", "", w.strip(".,;:!?'\"()"))  # "Lindqvist's" -> "Lindqvist"
-            if not clean or clean in ALLOWED_CAPS:
+            if not clean or clean in ALLOWED_CAPS or (i == 0 and clean.lower() in OPENERS):
                 continue
             is_name = clean[0].isupper() and len(clean) > 1
             if is_name and clean.lower() not in corpus_words and clean.lower() not in seen:

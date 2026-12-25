@@ -1,4 +1,5 @@
 import secrets
+import threading
 import uuid
 from collections import Counter
 from datetime import datetime, timedelta
@@ -27,6 +28,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# One send at a time, so two requests cannot both pass the checks. Works for a single server process.
+SEND_LOCK = threading.Lock()
 
 
 def require_key(x_api_key: str = Header(default="")):
@@ -132,6 +137,9 @@ def edit_lead(lead_id: str, update: LeadUpdate):
         raise HTTPException(400, f"status must be one of {sorted(db.ALLOWED_STATUSES)}")
     if fields.get("status") == "sent":
         raise HTTPException(400, "Use the send endpoint; 'sent' is only set after a real send")
+    current = db.get_lead(lead_id)
+    if current and current["sent_at"] and fields.get("status") not in (None, "replied"):
+        raise HTTPException(400, "This lead was already emailed. Its status can only change to 'replied'.")
     lead = db.update_lead(lead_id, fields)
     if not lead:
         raise HTTPException(404, "Lead not found")
@@ -140,6 +148,11 @@ def edit_lead(lead_id: str, update: LeadUpdate):
 
 @app.post("/leads/{lead_id}/send", dependencies=[Depends(require_key)])
 def send_lead(lead_id: str):
+    with SEND_LOCK:
+        return _send_first(lead_id)
+
+
+def _send_first(lead_id: str):
     lead = db.get_lead(lead_id)
     if not lead:
         raise HTTPException(404, "Lead not found")
@@ -204,6 +217,11 @@ def draft_followup(lead_id: str):
 
 @app.post("/leads/{lead_id}/followup/send", dependencies=[Depends(require_key)])
 def send_followup(lead_id: str):
+    with SEND_LOCK:
+        return _send_followup(lead_id)
+
+
+def _send_followup(lead_id: str):
     lead = db.get_lead(lead_id)
     if not lead:
         raise HTTPException(404, "Lead not found")
